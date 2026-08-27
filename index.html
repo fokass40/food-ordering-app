@@ -65,7 +65,7 @@
   </div>
 
 <script>
-  // live clock
+   // live clock — reinforces the "order ticket printer" feel
   function tick(){
     const now = new Date();
     const hh = String(now.getHours()).padStart(2,'0');
@@ -75,34 +75,46 @@
   }
   tick();
   setInterval(tick, 1000);
-
+ 
   // เชื่อมกับ Google Apps Script
   const form = document.getElementById('loginForm');
   const statusMsg = document.getElementById('statusMsg');
   const API_URL = "https://script.google.com/macros/s/AKfycby_H8-VVmEzD9QKzZrgj19d9XjKlJD7Lyg5HXjzmXhsaHyGH8iL400nrmZDEIiy0jMo/exec"; // ใส่ URL จริงของคุณ
-
+ 
   form.addEventListener('submit', async function(e){
     e.preventDefault();
+    statusMsg.style.color = '';
     statusMsg.textContent = 'กำลังตรวจสอบข้อมูล...';
-
+ 
     const username = document.getElementById('identifier').value;
     const password = document.getElementById('password').value;
-
+ 
     try {
       const response = await fetch(API_URL, {
         method: 'POST',
         body: JSON.stringify({ username, password })
       });
       const result = await response.json();
-
+ 
       if (result.status === "success") {
         statusMsg.style.color = '#2E7D32';
-        statusMsg.textContent = `${result.message} (ID: ${result.userId})`;
+        statusMsg.textContent = `${result.message}`;
+ 
+        // บันทึกสถานะ login ไว้ใช้ที่หน้าเมนู
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('username', username);
+        localStorage.setItem('userId', result.userId);
+ 
+        // หน่วงเล็กน้อยให้เห็นข้อความสำเร็จก่อนพาไปหน้าเมนู
+        setTimeout(() => {
+          window.location.href = 'menu.html';
+        }, 600);
       } else {
         statusMsg.style.color = '#C6392F';
         statusMsg.textContent = result.message;
       }
     } catch (err) {
+      statusMsg.style.color = '#C6392F';
       statusMsg.textContent = 'เชื่อมต่อระบบไม่สำเร็จ ลองใหม่อีกครั้ง';
     }
   });
