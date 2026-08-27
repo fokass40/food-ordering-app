@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>กินด่วน — เมนูอาหาร</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
   <div class="container">
     <header>
       <div class="brandmark">
@@ -19,83 +18,23 @@
         <div class="name">กิน<span>ด่วน</span></div>
       </div>
       <div class="user-bar">
-        <span>สวัสดี, <strong class="user-name" id="userDisplay">ลูกค้า</strong></span>
-        <button class="btn-logout" onclick="logout()">ออกจากระบบ</button>
+        <span>สวัสดี, <strong id="userDisplay">ลูกค้า</strong></span>
+        <button class="btn-logout" id="logoutBtn">ออกจากระบบ</button>
       </div>
     </header>
 
     <div class="layout">
       <!-- Left: Menu List -->
       <main>
-        <div class="categories">
-          <button class="cat-btn active">ทั้งหมด</button>
-          <button class="cat-btn">จานด่วน</button>
-          <button class="cat-btn">ต้ม/แกง</button>
-          <button class="cat-btn">ของทอด</button>
-          <button class="cat-btn">เครื่องดื่ม</button>
+        <div class="categories" id="categoryBar">
+          <button class="cat-btn active" data-cat="ทั้งหมด">ทั้งหมด</button>
+          <button class="cat-btn" data-cat="จานด่วน">จานด่วน</button>
+          <button class="cat-btn" data-cat="ต้ม/แกง">ต้ม/แกง</button>
+          <button class="cat-btn" data-cat="ของทอด">ของทอด</button>
+          <button class="cat-btn" data-cat="เครื่องดื่ม">เครื่องดื่ม</button>
         </div>
 
-        <div class="menu-grid" id="menuGrid">
-          <!-- Item 1 -->
-          <div class="menu-card">
-            <div class="menu-info">
-              <h3>กะเพราหมูกรอบ</h3>
-              <p>หมูกรอบผัดกะเพรารสจัดจ้าน เสิร์ฟพร้อมข้าวสวยร้อนๆ</p>
-            </div>
-            <div class="menu-bottom">
-              <span class="price">฿65</span>
-              <button class="add-btn" onclick="addToCart('กะเพราหมูกรอบ', 65)">+ เพิ่ม</button>
-            </div>
-          </div>
-
-          <!-- Item 2 -->
-          <div class="menu-card">
-            <div class="menu-info">
-              <h3>ข้าวผัดต้มยำกุ้ง</h3>
-              <p>ข้าวผัดเครื่องต้มยำเข้มข้น หอมสมุนไพร กุ้งตัวโต</p>
-            </div>
-            <div class="menu-bottom">
-              <span class="price">฿75</span>
-              <button class="add-btn" onclick="addToCart('ข้าวผัดต้มยำกุ้ง', 75)">+ เพิ่ม</button>
-            </div>
-          </div>
-
-          <!-- Item 3 -->
-          <div class="menu-card">
-            <div class="menu-info">
-              <h3>ต้มยำกุ้งน้ำข้น</h3>
-              <p>รสเด็ดเผ็ดเปรี้ยว หอมมะนาวสดและนมข้นหวาน</p>
-            </div>
-            <div class="menu-bottom">
-              <span class="price">฿120</span>
-              <button class="add-btn" onclick="addToCart('ต้มยำกุ้งน้ำข้น', 120)">+ เพิ่ม</button>
-            </div>
-          </div>
-
-          <!-- Item 4 -->
-          <div class="menu-card">
-            <div class="menu-info">
-              <h3>ไก่ทอดซอสน้ำปลา</h3>
-              <p>ไก่ทอดกรอบนอกนุ่มใน ราดซอสน้ำปลาหอมหวาน</p>
-            </div>
-            <div class="menu-bottom">
-              <span class="price">฿80</span>
-              <button class="add-btn" onclick="addToCart('ไก่ทอดซอสน้ำปลา', 80)">+ เพิ่ม</button>
-            </div>
-          </div>
-
-          <!-- Item 5 -->
-          <div class="menu-card">
-            <div class="menu-info">
-              <h3>ชาไทยเย็น</h3>
-              <p>ชาไทยเข้มข้น หอมมัน หวานกำลังดี</p>
-            </div>
-            <div class="menu-bottom">
-              <span class="price">฿35</span>
-              <button class="add-btn" onclick="addToCart('ชาไทยเย็น', 35)">+ เพิ่ม</button>
-            </div>
-          </div>
-        </div>
+        <div class="menu-grid" id="menuGrid"></div>
       </main>
 
       <!-- Right: Order Ticket -->
@@ -123,7 +62,7 @@
             </div>
           </div>
 
-          <button class="stamp-btn" onclick="submitOrder()">ยืนยันสั่งอาหาร</button>
+          <button class="stamp-btn" id="submitOrderBtn">ยืนยันสั่งอาหาร</button>
           <div class="barcode"></div>
         </div>
       </aside>
@@ -131,24 +70,81 @@
   </div>
 
 <script>
-  // ดึงชื่อผู้ใช้จาก localStorage ที่เซฟไว้ตอนล็อกอิน
-  const storedUser = localStorage.getItem('username');
-  if(storedUser) {
-    document.getElementById('userDisplay').textContent = storedUser;
-  }
-
-  function logout(){
-    localStorage.removeItem('isLoggedIn');
-    localStorage.removeItem('username');
+  // ===== ตรวจสอบสถานะ login ก่อนเข้าหน้านี้ =====
+  if (localStorage.getItem('isLoggedIn') !== 'true') {
     window.location.href = 'login.html';
   }
 
-  // ระบบตะกร้าสินค้า
+  const storedUser = localStorage.getItem('username');
+  if (storedUser) {
+    document.getElementById('userDisplay').textContent = storedUser;
+  }
+
+  document.getElementById('logoutBtn').addEventListener('click', function(){
+    localStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('username');
+    localStorage.removeItem('userId');
+    window.location.href = 'login.html';
+  });
+
+  // ===== รายการเมนูอาหาร =====
+  const menuItems = [
+    { name: 'กะเพราหมูกรอบ', desc: 'หมูกรอบผัดกะเพรารสจัดจ้าน เสิร์ฟพร้อมข้าวสวยร้อนๆ', price: 65, cat: 'จานด่วน' },
+    { name: 'ข้าวผัดต้มยำกุ้ง', desc: 'ข้าวผัดเครื่องต้มยำเข้มข้น หอมสมุนไพร กุ้งตัวโต', price: 75, cat: 'จานด่วน' },
+    { name: 'ต้มยำกุ้งน้ำข้น', desc: 'รสเด็ดเผ็ดเปรี้ยว หอมมะนาวสดและนมข้นหวาน', price: 120, cat: 'ต้ม/แกง' },
+    { name: 'ไก่ทอดซอสน้ำปลา', desc: 'ไก่ทอดกรอบนอกนุ่มใน ราดซอสน้ำปลาหอมหวาน', price: 80, cat: 'ของทอด' },
+    { name: 'ชาไทยเย็น', desc: 'ชาไทยเข้มข้น หอมมัน หวานกำลังดี', price: 35, cat: 'เครื่องดื่ม' }
+  ];
+
+  let activeCat = 'ทั้งหมด';
+
+  function renderMenu(){
+    const grid = document.getElementById('menuGrid');
+    grid.innerHTML = '';
+
+    const filtered = activeCat === 'ทั้งหมด'
+      ? menuItems
+      : menuItems.filter(item => item.cat === activeCat);
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '<div class="empty-cat">ยังไม่มีเมนูในหมวดนี้</div>';
+      return;
+    }
+
+    filtered.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'menu-card';
+      card.innerHTML = `
+        <div class="menu-info">
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
+        </div>
+        <div class="menu-bottom">
+          <span class="price">฿${item.price}</span>
+          <button class="add-btn">+ เพิ่ม</button>
+        </div>
+      `;
+      card.querySelector('.add-btn').addEventListener('click', () => addToCart(item.name, item.price));
+      grid.appendChild(card);
+    });
+  }
+  renderMenu();
+
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      renderMenu();
+    });
+  });
+
+  // ===== ระบบตะกร้าสินค้า =====
   let cart = [];
 
   function addToCart(name, price){
     const existing = cart.find(item => item.name === name);
-    if(existing){
+    if (existing) {
       existing.qty += 1;
     } else {
       cart.push({ name, price, qty: 1 });
@@ -158,9 +154,9 @@
 
   function updateQty(name, change){
     const item = cart.find(i => i.name === name);
-    if(item){
+    if (item) {
       item.qty += change;
-      if(item.qty <= 0){
+      if (item.qty <= 0) {
         cart = cart.filter(i => i.name !== name);
       }
     }
@@ -172,7 +168,7 @@
     const totalItemsEl = document.getElementById('totalItems');
     const totalPriceEl = document.getElementById('totalPrice');
 
-    if(cart.length === 0){
+    if (cart.length === 0) {
       cartList.innerHTML = '<div class="cart-empty">ยังไม่มีรายการอาหาร</div>';
       totalItemsEl.textContent = '0 ชิ้น';
       totalPriceEl.textContent = '฿0';
@@ -192,12 +188,14 @@
       itemEl.innerHTML = `
         <span class="cart-item-name">${item.name}</span>
         <div class="cart-item-ctrl">
-          <button class="qty-btn" onclick="updateQty('${item.name}', -1)">-</button>
+          <button class="qty-btn" data-action="dec">-</button>
           <span>${item.qty}</span>
-          <button class="qty-btn" onclick="updateQty('${item.name}', 1)">+</button>
-          <span style="font-family:'IBM Plex Mono'; font-weight:600; width:45px; text-align:right;">฿${item.price * item.qty}</span>
+          <button class="qty-btn" data-action="inc">+</button>
+          <span class="cart-item-price">฿${item.price * item.qty}</span>
         </div>
       `;
+      itemEl.querySelector('[data-action="dec"]').addEventListener('click', () => updateQty(item.name, -1));
+      itemEl.querySelector('[data-action="inc"]').addEventListener('click', () => updateQty(item.name, 1));
       cartList.appendChild(itemEl);
     });
 
@@ -205,15 +203,15 @@
     totalPriceEl.textContent = `฿${totalPrice}`;
   }
 
-  function submitOrder(){
-    if(cart.length === 0){
+  document.getElementById('submitOrderBtn').addEventListener('click', function(){
+    if (cart.length === 0) {
       alert('กรุณาเลือกรายการอาหารอย่างน้อย 1 อย่างครับ');
       return;
     }
     alert('ส่งออเดอร์เรียบร้อยแล้ว! กรุณารอรับอาหารสักครู่ครับ');
     cart = [];
     renderCart();
-  }
+  });
 </script>
 
 </body>
