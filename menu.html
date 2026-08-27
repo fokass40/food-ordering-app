@@ -2,426 +2,373 @@
 <html lang="th">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>กินด่วน — เมนูอาหาร</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet">
-  <style>
-    :root {
-      --bg: #1B1815;
-      --bg-2: #15120F;
-      --surface: #F5EDE0;
-      --surface-shadow: #d9cdb8;
-      --ink: #241E17;
-      --ink-muted: #7A6F60;
-      --chili: #C6392F;
-      --chili-dark: #9E2B24;
-      --turmeric: #E0A438;
-      --line: #C9BCA4;
-      --focus: #9E2B24;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>กินด่วน — เมนูอาหาร</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1B1815;
+    --bg-2: #15120F;
+    --surface: #F5EDE0;
+    --surface-shadow: #d9cdb8;
+    --ink: #241E17;
+    --ink-muted: #7A6F60;
+    --chili: #C6392F;
+    --chili-dark: #9E2B24;
+    --turmeric: #E0A438;
+    --line: #C9BCA4;
+    --focus: #9E2B24;
+  }
 
-    * {
-      box-sizing: border-box;
-    }
+  *{ box-sizing: border-box; }
 
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      background: var(--bg);
-      font-family: 'Sarabun', sans-serif;
-      color: var(--ink);
-    }
+  html, body{
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    background: var(--bg);
+    font-family: 'Sarabun', sans-serif;
+    color: var(--ink);
+  }
 
-    body {
-      padding: 24px 16px 60px 16px;
-      position: relative;
-      overflow-x: hidden;
-    }
+  body{
+    padding: 24px 16px 60px 16px;
+    position: relative;
+    overflow-x: hidden;
+  }
 
-    /* Ambient background texture */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 600px 400px at 15% 20%, rgba(224, 164, 56, 0.10), transparent 60%),
-        radial-gradient(ellipse 500px 500px at 85% 80%, rgba(198, 57, 47, 0.12), transparent 60%),
-        var(--bg-2);
-      background-blend-mode: screen;
-      z-index: -2;
-    }
+  /* Ambient background texture */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(ellipse 600px 400px at 15% 20%, rgba(224,164,56,0.10), transparent 60%),
+      radial-gradient(ellipse 500px 500px at 85% 80%, rgba(198,57,47,0.12), transparent 60%),
+      var(--bg-2);
+    background-blend-mode: screen;
+    z-index:-2;
+  }
 
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 42px 42px;
-      z-index: -1;
-    }
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 42px 42px;
+    z-index:-1;
+  }
 
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
+  .container{
+    max-width: 1000px;
+    margin: 0 auto;
+  }
 
-    /* Header & Navbar */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 28px;
-      padding-bottom: 16px;
-      border-bottom: 1px dashed rgba(201, 188, 164, 0.3);
-    }
+  /* Header & Navbar */
+  header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed rgba(201,188,164,0.3);
+  }
 
-    .brandmark {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #F2E9DC;
-    }
+  .brandmark{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#F2E9DC;
+  }
+  .brandmark svg{ width:32px; height:32px; flex-shrink:0; }
+  .brandmark .name{
+    font-family:'Kanit', sans-serif;
+    font-weight:700;
+    font-size: 24px;
+    letter-spacing: 0.5px;
+  }
+  .brandmark .name span{ color: var(--turmeric); }
 
-    .brandmark svg {
-      width: 32px;
-      height: 32px;
-      flex-shrink: 0;
-    }
+  .user-bar{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #F2E9DC;
+    font-size: 14px;
+  }
 
-    .brandmark .name {
-      font-family: 'Kanit', sans-serif;
-      font-weight: 700;
-      font-size: 24px;
-      letter-spacing: 0.5px;
-    }
+  .user-name{
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--turmeric);
+  }
 
-    .brandmark .name span {
-      color: var(--turmeric);
-    }
+  .btn-logout{
+    background: transparent;
+    border: 1px solid var(--line);
+    color: #F2E9DC;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-logout:hover{
+    background: var(--chili);
+    border-color: var(--chili);
+  }
 
-    .user-bar {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      color: #F2E9DC;
-      font-size: 14px;
-    }
+  /* Main Layout: Menu List + Order Summary Ticket */
+  .layout{
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+  }
 
-    .user-name {
-      font-family: 'IBM Plex Mono', monospace;
-      color: var(--turmeric);
-    }
+  /* Category Filter Tabs */
+  .categories{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .cat-btn{
+    background: rgba(245,237,224,0.1);
+    border: 1px solid var(--line);
+    color: #F2E9DC;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .cat-btn.active, .cat-btn:hover{
+    background: var(--turmeric);
+    color: var(--ink);
+    border-color: var(--turmeric);
+  }
 
-    .btn-logout {
-      background: transparent;
-      border: 1px solid var(--line);
-      color: #F2E9DC;
-      padding: 6px 12px;
-      border-radius: 4px;
-      font-family: 'Sarabun', sans-serif;
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
+  /* Menu Cards Grid */
+  .menu-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
 
-    .btn-logout:hover {
-      background: var(--chili);
-      border-color: var(--chili);
-    }
+  .menu-card{
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-card::before{
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--chili);
+  }
 
-    /* Main Layout: Menu List + Order Summary Ticket */
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 24px;
-    }
+  .menu-info h3{
+    font-family: 'Kanit', sans-serif;
+    font-size: 18px;
+    margin: 0 0 6px 0;
+    color: var(--ink);
+  }
+  .menu-info p{
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin: 0 0 12px 0;
+    line-height: 1.4;
+  }
 
-    /* Category Filter Tabs */
-    .categories {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
+  .menu-bottom{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+  }
+  .price{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--chili-dark);
+  }
 
-    .cat-btn {
-      background: rgba(245, 237, 224, 0.1);
-      border: 1px solid var(--line);
-      color: #F2E9DC;
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-family: 'Kanit', sans-serif;
-      font-size: 14px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
+  .add-btn{
+    background: var(--chili);
+    color: var(--surface);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .add-btn:hover{
+    background: var(--chili-dark);
+  }
 
-    .cat-btn.active,
-    .cat-btn:hover {
-      background: var(--turmeric);
-      color: var(--ink);
-      border-color: var(--turmeric);
-    }
+  /* Right Side: Order Ticket (Matched Ticket Style) */
+  .ticket{
+    position: relative;
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 4px;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.55);
+    padding-bottom: 20px;
+    height: fit-content;
+  }
+  .ticket::before{
+    content:"";
+    position:absolute;
+    top:-9px; left:0; right:0;
+    height:18px;
+    background: radial-gradient(circle at 50% 50%, transparent 9px, var(--surface) 9.5px);
+    background-size: 24px 18px;
+    background-repeat: repeat-x;
+  }
 
-    /* Menu Cards Grid */
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
-    }
+  .ticket-head{
+    padding: 24px 20px 0 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .ticket-title{
+    font-family:'Kanit', sans-serif;
+    font-size: 20px;
+    font-weight:600;
+  }
+  .queue-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 16px;
+    color: var(--chili);
+    font-weight:600;
+  }
 
-    .menu-card {
-      background: var(--surface);
-      border-radius: 6px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-      position: relative;
-      overflow: hidden;
-    }
+  .tear-line{
+    margin: 16px 0;
+    border: none;
+    border-top: 1.5px dashed var(--line);
+    position:relative;
+  }
+  .tear-line::before, .tear-line::after{
+    content:"";
+    position:absolute;
+    top:-6px;
+    width:12px; height:12px;
+    background: var(--bg-2);
+    border-radius:50%;
+  }
+  .tear-line::before{ left:-6px; }
+  .tear-line::after{ right:-6px; }
 
-    .menu-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--chili);
-    }
+  .cart-list{
+    padding: 0 20px;
+    max-height: 280px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cart-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+  }
+  .cart-item-name{ font-weight: 500; }
+  .cart-item-ctrl{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .qty-btn{
+    background: transparent;
+    border: 1px solid var(--line);
+    width: 22px; height: 22px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .qty-btn:hover{ background: var(--line); }
 
-    .menu-info h3 {
-      font-family: 'Kanit', sans-serif;
-      font-size: 18px;
-      margin: 0 0 6px 0;
-      color: var(--ink);
-    }
+  .cart-empty{
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 13px;
+    padding: 20px 0;
+  }
 
-    .menu-info p {
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin: 0 0 12px 0;
-      line-height: 1.4;
-    }
+  .summary{
+    padding: 16px 20px 0 20px;
+    border-top: 1px solid var(--line);
+    margin-top: 16px;
+  }
+  .summary-row{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+  .summary-row.total{
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--chili-dark);
+    margin-top: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
 
-    .menu-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 10px;
-    }
+  .stamp-btn{
+    margin: 20px 20px 0 20px;
+    width: calc(100% - 40px);
+    border: 2.5px solid var(--chili);
+    background: transparent;
+    color: var(--chili);
+    font-family:'Kanit', sans-serif;
+    font-weight:600;
+    font-size: 16px;
+    letter-spacing: 2px;
+    padding: 10px 0;
+    border-radius: 3px;
+    cursor:pointer;
+    transform: rotate(-1deg);
+    transition: all 0.15s ease;
+  }
+  .stamp-btn:hover{
+    background: var(--chili);
+    color: #F5EDE0;
+  }
 
-    .price {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--chili-dark);
-    }
+  .barcode{
+    height: 20px;
+    margin: 16px 20px 0 20px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 11px);
+    opacity: 0.55;
+  }
 
-    .add-btn {
-      background: var(--chili);
-      color: var(--surface);
-      border: none;
-      padding: 6px 12px;
-      border-radius: 4px;
-      font-family: 'Kanit', sans-serif;
-      font-size: 13px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .add-btn:hover {
-      background: var(--chili-dark);
-    }
-
-    /* Right Side: Order Ticket (Matched Ticket Style) */
-    .ticket {
-      position: relative;
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 4px;
-      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
-      padding-bottom: 20px;
-      height: fit-content;
-    }
-
-    .ticket::before {
-      content: "";
-      position: absolute;
-      top: -9px;
-      left: 0;
-      right: 0;
-      height: 18px;
-      background: radial-gradient(circle at 50% 50%, transparent 9px, var(--surface) 9.5px);
-      background-size: 24px 18px;
-      background-repeat: repeat-x;
-    }
-
-    .ticket-head {
-      padding: 24px 20px 0 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .ticket-title {
-      font-family: 'Kanit', sans-serif;
-      font-size: 20px;
-      font-weight: 600;
-    }
-
-    .queue-num {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 16px;
-      color: var(--chili);
-      font-weight: 600;
-    }
-
-    .tear-line {
-      margin: 16px 0;
-      border: none;
-      border-top: 1.5px dashed var(--line);
-      position: relative;
-    }
-
-    .tear-line::before,
-    .tear-line::after {
-      content: "";
-      position: absolute;
-      top: -6px;
-      width: 12px;
-      height: 12px;
-      background: var(--bg-2);
-      border-radius: 50%;
-    }
-
-    .tear-line::before {
-      left: -6px;
-    }
-
-    .tear-line::after {
-      right: -6px;
-    }
-
-    .cart-list {
-      padding: 0 20px;
-      max-height: 280px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-    }
-
-    .cart-item-name {
-      font-weight: 500;
-    }
-
-    .cart-item-ctrl {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .qty-btn {
-      background: transparent;
-      border: 1px solid var(--line);
-      width: 22px;
-      height: 22px;
-      border-radius: 3px;
-      cursor: pointer;
-      font-family: 'IBM Plex Mono', monospace;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .qty-btn:hover {
-      background: var(--line);
-    }
-
-    .cart-empty {
-      text-align: center;
-      color: var(--ink-muted);
-      font-size: 13px;
-      padding: 20px 0;
-    }
-
-    .summary {
-      padding: 16px 20px 0 20px;
-      border-top: 1px solid var(--line);
-      margin-top: 16px;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 6px;
-      font-size: 14px;
-      color: var(--ink-muted);
-    }
-
-    .summary-row.total {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--chili-dark);
-      margin-top: 10px;
-      font-family: 'IBM Plex Mono', monospace;
-    }
-
-    .stamp-btn {
-      margin: 20px 20px 0 20px;
-      width: calc(100% - 40px);
-      border: 2.5px solid var(--chili);
-      background: transparent;
-      color: var(--chili);
-      font-family: 'Kanit', sans-serif;
-      font-weight: 600;
-      font-size: 16px;
-      letter-spacing: 2px;
-      padding: 10px 0;
-      border-radius: 3px;
-      cursor: pointer;
-      transform: rotate(-1deg);
-      transition: all 0.15s ease;
-    }
-
-    .stamp-btn:hover {
-      background: var(--chili);
-      color: #F5EDE0;
-    }
-
-    .barcode {
-      height: 20px;
-      margin: 16px 20px 0 20px;
-      background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 11px);
-      opacity: 0.55;
-    }
-
-    @media (max-width: 768px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  @media (max-width: 768px){
+    .layout{ grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 
 <body>
@@ -437,83 +384,23 @@
         <div class="name">กิน<span>ด่วน</span></div>
       </div>
       <div class="user-bar">
-        <span>สวัสดี, <strong class="user-name" id="userDisplay">ลูกค้า</strong></span>
-        <button class="btn-logout" onclick="logout()">ออกจากระบบ</button>
+        <span>สวัสดี, <strong id="userDisplay">ลูกค้า</strong></span>
+        <button class="btn-logout" id="logoutBtn">ออกจากระบบ</button>
       </div>
     </header>
 
     <div class="layout">
       <!-- Left: Menu List -->
       <main>
-        <div class="categories">
-          <button class="cat-btn active">ทั้งหมด</button>
-          <button class="cat-btn">จานด่วน</button>
-          <button class="cat-btn">ต้ม/แกง</button>
-          <button class="cat-btn">ของทอด</button>
-          <button class="cat-btn">เครื่องดื่ม</button>
+        <div class="categories" id="categoryBar">
+          <button class="cat-btn active" data-cat="ทั้งหมด">ทั้งหมด</button>
+          <button class="cat-btn" data-cat="จานด่วน">จานด่วน</button>
+          <button class="cat-btn" data-cat="ต้ม/แกง">ต้ม/แกง</button>
+          <button class="cat-btn" data-cat="ของทอด">ของทอด</button>
+          <button class="cat-btn" data-cat="เครื่องดื่ม">เครื่องดื่ม</button>
         </div>
 
-        <div class="menu-grid" id="menuGrid">
-          <!-- Item 1 -->
-          <div class="menu-card">
-            <div class="menu-info">
-              <h3>กะเพราหมูกรอบ</h3>
-              <p>หมูกรอบผัดกะเพรารสจัดจ้าน เสิร์ฟพร้อมข้าวสวยร้อนๆ</p>
-            </div>
-            <div class="menu-bottom">
-              <span class="price">฿65</span>
-              <button class="add-btn" onclick="addToCart('กะเพราหมูกรอบ', 65)">+ เพิ่ม</button>
-            </div>
-          </div>
-
-          <!-- Item 2 -->
-          <div class="menu-card">
-            <div class="menu-info">
-              <h3>ข้าวผัดต้มยำกุ้ง</h3>
-              <p>ข้าวผัดเครื่องต้มยำเข้มข้น หอมสมุนไพร กุ้งตัวโต</p>
-            </div>
-            <div class="menu-bottom">
-              <span class="price">฿75</span>
-              <button class="add-btn" onclick="addToCart('ข้าวผัดต้มยำกุ้ง', 75)">+ เพิ่ม</button>
-            </div>
-          </div>
-
-          <!-- Item 3 -->
-          <div class="menu-card">
-            <div class="menu-info">
-              <h3>ต้มยำกุ้งน้ำข้น</h3>
-              <p>รสเด็ดเผ็ดเปรี้ยว หอมมะนาวสดและนมข้นหวาน</p>
-            </div>
-            <div class="menu-bottom">
-              <span class="price">฿120</span>
-              <button class="add-btn" onclick="addToCart('ต้มยำกุ้งน้ำข้น', 120)">+ เพิ่ม</button>
-            </div>
-          </div>
-
-          <!-- Item 4 -->
-          <div class="menu-card">
-            <div class="menu-info">
-              <h3>ไก่ทอดซอสน้ำปลา</h3>
-              <p>ไก่ทอดกรอบนอกนุ่มใน ราดซอสน้ำปลาหอมหวาน</p>
-            </div>
-            <div class="menu-bottom">
-              <span class="price">฿80</span>
-              <button class="add-btn" onclick="addToCart('ไก่ทอดซอสน้ำปลา', 80)">+ เพิ่ม</button>
-            </div>
-          </div>
-
-          <!-- Item 5 -->
-          <div class="menu-card">
-            <div class="menu-info">
-              <h3>ชาไทยเย็น</h3>
-              <p>ชาไทยเข้มข้น หอมมัน หวานกำลังดี</p>
-            </div>
-            <div class="menu-bottom">
-              <span class="price">฿35</span>
-              <button class="add-btn" onclick="addToCart('ชาไทยเย็น', 35)">+ เพิ่ม</button>
-            </div>
-          </div>
-        </div>
+        <div class="menu-grid" id="menuGrid"></div>
       </main>
 
       <!-- Right: Order Ticket -->
@@ -541,61 +428,61 @@
             </div>
           </div>
 
-          <button class="stamp-btn" onclick="submitOrder()">ยืนยันสั่งอาหาร</button>
+          <button class="stamp-btn" id="submitOrderBtn">ยืนยันสั่งอาหาร</button>
           <div class="barcode"></div>
         </div>
       </aside>
     </div>
   </div>
 
-  <script>
-    // ดึงชื่อผู้ใช้จาก localStorage ที่เซฟไว้ตอนล็อกอิน
-    const storedUser = localStorage.getItem('username');
-    if (storedUser) {
-      document.getElementById('userDisplay').textContent = storedUser;
+<script>
+  // ดึงชื่อผู้ใช้จาก localStorage ที่เซฟไว้ตอนล็อกอิน
+  const storedUser = localStorage.getItem('username');
+  if(storedUser) {
+    document.getElementById('userDisplay').textContent = storedUser;
+  }
+
+  function logout(){
+    localStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('username');
+    window.location.href = 'login.html';
+  }
+
+  // ระบบตะกร้าสินค้า
+  let cart = [];
+
+  function addToCart(name, price){
+    const existing = cart.find(item => item.name === name);
+    if(existing){
+      existing.qty += 1;
+    } else {
+      cart.push({ name, price, qty: 1 });
     }
+    renderCart();
+  }
 
-    function logout() {
-      localStorage.removeItem('isLoggedIn');
-      localStorage.removeItem('username');
-      window.location.href = 'login.html';
-    }
-
-    // ระบบตะกร้าสินค้า
-    let cart = [];
-
-    function addToCart(name, price) {
-      const existing = cart.find(item => item.name === name);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ name, price, qty: 1 });
+  function updateQty(name, change){
+    const item = cart.find(i => i.name === name);
+    if(item){
+      item.qty += change;
+      if(item.qty <= 0){
+        cart = cart.filter(i => i.name !== name);
       }
-      renderCart();
     }
-
-    function updateQty(name, change) {
-      const item = cart.find(i => i.name === name);
-      if (item) {
-        item.qty += change;
-        if (item.qty <= 0) {
-          cart = cart.filter(i => i.name !== name);
-        }
-      }
-      renderCart();
-    }
+    renderCart();
+  }
 
     function renderCart() {
       const cartList = document.getElementById('cartList');
       const totalItemsEl = document.getElementById('totalItems');
       const totalPriceEl = document.getElementById('totalPrice');
 
-      if (cart.length === 0) {
-        cartList.innerHTML = '<div class="cart-empty">ยังไม่มีรายการอาหาร</div>';
-        totalItemsEl.textContent = '0 ชิ้น';
-        totalPriceEl.textContent = '฿0';
-        return;
-      }
+    if(cart.length === 0){
+      cartList.innerHTML = '<div class="cart-empty">ยังไม่มีรายการอาหาร</div>';
+      totalItemsEl.textContent = '0 ชิ้น';
+      totalPriceEl.textContent = '฿0';
+      return;
+    }
 
       cartList.innerHTML = '';
       let totalItems = 0;
@@ -610,86 +497,29 @@
         itemEl.innerHTML = `
         <span class="cart-item-name">${item.name}</span>
         <div class="cart-item-ctrl">
-          <button class="qty-btn" onclick="updateQty('${item.name}', -1)">-</button>
+          <button class="qty-btn" data-action="dec">-</button>
           <span>${item.qty}</span>
-          <button class="qty-btn" onclick="updateQty('${item.name}', 1)">+</button>
-          <span style="font-family:'IBM Plex Mono'; font-weight:600; width:45px; text-align:right;">฿${item.price * item.qty}</span>
+          <button class="qty-btn" data-action="inc">+</button>
+          <span class="cart-item-price">฿${item.price * item.qty}</span>
         </div>
       `;
-        cartList.appendChild(itemEl);
-      });
+      cartList.appendChild(itemEl);
+    });
 
       totalItemsEl.textContent = `${totalItems} ชิ้น`;
       totalPriceEl.textContent = `฿${totalPrice}`;
     }
 
-    function submitOrder() {
-      if (cart.length === 0) {
-        alert('กรุณาเลือกรายการอาหารอย่างน้อย 1 อย่างครับ');
-        return;
-      }
-      alert('ส่งออเดอร์เรียบร้อยแล้ว! กรุณารอรับอาหารสักครู่ครับ');
-      cart = [];
-      renderCart();
+  function submitOrder(){
+    if(cart.length === 0){
+      alert('กรุณาเลือกรายการอาหารอย่างน้อย 1 อย่างครับ');
+      return;
     }
-    function submitOrder() {
-      if (cart.length === 0) {
-        alert('กรุณาเลือกรายการอาหารอย่างน้อย 1 อย่างครับ');
-        return;
-      }
-
-      // 1. ดึงชื่อคนสั่ง และคำนวณยอดรวม
-      const username = localStorage.getItem('username') || 'ลูกค้าทั่วไป';
-      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-
-      // 2. เตรียมข้อมูลที่จะส่งไปให้ Google Sheets
-      const orderData = {
-        action: "order", // สำคัญ! ต้องระบุว่าเป็น action สั่งอาหาร
-        username: username,
-        items: cart,     // ส่งก้อน Array ตะกร้าไปเลย
-        total: totalPrice
-      };
-
-      // 3. เปลี่ยนปุ่มเพื่อบอกผู้ใช้ว่ากำลังโหลด
-      const stampBtn = document.querySelector('.stamp-btn');
-      stampBtn.textContent = 'กำลังส่งออเดอร์...';
-      stampBtn.disabled = true;
-
-      // 4. เอา URL จาก Apps Script มาใส่ตรงนี้
-      const API_URL = "https://script.google.com/macros/s/ใส่_URL_ของคุณที่นี่/exec";
-
-      fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(orderData)
-      })
-        .then(response => response.json())
-        .then(data => {
-          if (data.status === "success") {
-            // เก็บ OrderID ไว้ในเครื่อง เพื่อให้หน้าต่อไปดึงไปใช้แสดงผล
-            localStorage.setItem('currentOrderId', data.orderId);
-            localStorage.setItem('currentOrderTotal', totalPrice);
-
-            // ล้างตะกร้าให้ว่างเปล่า
-            cart = [];
-            renderCart();
-
-            // เด้งไปหน้าเช็คสถานะการจัดส่ง
-            window.location.href = "status.html";
-          } else {
-            alert("เกิดข้อผิดพลาด: " + data.message);
-            stampBtn.textContent = 'ยืนยันสั่งอาหาร';
-            stampBtn.disabled = false;
-          }
-        })
-        .catch(error => {
-          console.error("Error:", error);
-          alert("ไม่สามารถติดต่อเซิร์ฟเวอร์ได้ครับ");
-          stampBtn.textContent = 'ยืนยันสั่งอาหาร';
-          stampBtn.disabled = false;
-        });
-    }
-  </script>
+    alert('ส่งออเดอร์เรียบร้อยแล้ว! กรุณารอรับอาหารสักครู่ครับ');
+    cart = [];
+    renderCart();
+  }
+</script>
 
 </body>
 
