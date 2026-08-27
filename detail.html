@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดอาหาร</title>
+    <!-- บรรทัดนี้สำคัญมาก! เป็นตัวเรียก style.css มาตกแต่งหน้าเว็บ -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="app-header">
+            <h1>📋 รายละเอียดอาหาร</h1>
+        </div>
+
+        <div class="detail-box">
+            <div class="food-img-placeholder">🍲</div>
+            <h2 id="foodName">ชื่ออาหาร</h2>
+            <p id="foodDetail">คำอธิบายรายละเอียดอาหาร...</p>
+            <h2 id="foodPrice" style="color: var(--primary);">0 บาท</h2>
+        </div>
+
+        <hr class="divider">
+
+        <h3 style="text-align: center; font-size: 16px;">ต้องการสั่งหรือไม่?</h3>
+
+        <div class="btn-group">
+            <button class="btn btn-secondary" onclick="window.location.href='menu.html'">ไม่ (กลับหน้าเมนู)</button>
+            <button class="btn btn-primary" onclick="addToCart()">ใช่ (เพิ่มลงรายการสั่ง)</button>
+        </div>
+    </div>
+
+    <script>
+        const food = JSON.parse(localStorage.getItem('selectedFood'));
+
+        if (food) {
+            document.getElementById('foodName').innerText = food.name;
+            document.getElementById('foodDetail').innerText = food.detail;
+            document.getElementById('foodPrice').innerText = food.price + " บาท";
+        } else {
+            // ถ้าเปิดหน้า detail ตรงๆ โดยยังไม่เลือกอาหาร ให้กลับไปหน้า menu ก่อน
+            window.location.href = "menu.html";
+        }
+
+        function addToCart() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push(food);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            window.location.href = "cart.html";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายการอาหารที่สั่งทั้งหมด</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="app-header">
+            <h1>🛒 รายการอาหารที่สั่งทั้งหมด</h1>
+        </div>
+
+        <ul id="cartList" class="cart-list"></ul>
+
+        <div class="total-price">
+            <span>ราคารวมทั้งหมด:</span>
+            <span id="totalPrice">0 บาท</span>
+        </div>
+
+        <hr class="divider">
+
+        <h3 style="text-align: center; font-size: 16px;">ต้องการเพิ่มอาหารอีกไหม?</h3>
+
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="window.location.href='menu.html'">ใช่ (กลับหน้าเมนู)</button>
+            <button class="btn btn-success" id="btnConfirm" onclick="confirmOrder()">ไม่ (ยืนยันรายการสั่งซื้อ)</button>
+        </div>
+    </div>
+
+    <script>
+        // ⚠️ นำ URL จาก Google Apps Script มาวางตรงนี้
+        const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec";
+
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const cartList = document.getElementById('cartList');
+        let total = 0;
+
+        // ดึงข้อมูลตะกร้ามาแสดง
+        if (cart.length === 0) {
+            cartList.innerHTML = `<li style="text-align:center; color: var(--text-muted);">ไม่มีรายการอาหารในตะกร้า</li>`;
+        } else {
+            cart.forEach((item, index) => {
+                let li = document.createElement('li');
+                li.className = 'cart-item';
+                li.innerHTML = `<span>${index + 1}. ${item.name}</span><strong>${item.price} บาท</strong>`;
+                cartList.appendChild(li);
+                total += item.price;
+            });
+        }
+
+        document.getElementById('totalPrice').innerText = total + " บาท";
+
+        async function confirmOrder() {
+            if (cart.length === 0) {
+                alert("ยังไม่มีรายการอาหารในตะกร้า!");
+                return;
+            }
+
+            const btn = document.getElementById('btnConfirm');
+            btn.innerText = "กำลังบันทึกข้อมูล...";
+            btn.disabled = true;
+
+            const itemsSummary = cart.map(item => item.name).join(", ");
+            const customerName = localStorage.getItem('username') || "ลูกค้าทั่วไป";
+
+            const payload = {
+                customerName: customerName,
+                orderItems: itemsSummary,
+                totalPrice: total
+            };
+
+            try {
+                // ยิง API บันทึกลง Google Sheets
+                if (GOOGLE_SHEET_API_URL.includes("YOUR_SCRIPT_ID")) {
+                    console.log("ยังไม่ได้ใส่ URL Google Sheets จริง แต่ระบบบันทึกจำลองให้เรียบร้อย");
+                } else {
+                    await fetch(GOOGLE_SHEET_API_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                }
+
+                alert("ยืนยันรายการสั่งซื้อเรียบร้อยแล้ว! ขอบคุณครับ");
+                localStorage.removeItem('cart');
+                localStorage.removeItem('selectedFood');
+                window.location.href = "index.html"; // สิ้นสุด -> กลับหน้า Login
+
+            } catch (error) {
+                console.error("Error:", error);
+                alert("เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาลองใหม่อีกครั้ง");
+                btn.innerText = "ไม่ (ยืนยันรายการสั่งซื้อ)";
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
